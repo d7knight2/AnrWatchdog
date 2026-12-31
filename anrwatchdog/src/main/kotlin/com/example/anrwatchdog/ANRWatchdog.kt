@@ -18,10 +18,21 @@ class ANRWatchdog private constructor(private val application: Application) {
         fun initialize(application: Application): ANRWatchdog {
             if (instance == null) {
                 instance = ANRWatchdog(application)
-                DebugProbes.install()
-                DebugProbes.enableCreationStackTraces = true
+                installCoroutineDebugProbes()
             }
             return instance!!
+        }
+
+        @OptIn(ExperimentalCoroutinesApi::class)
+        private fun installCoroutineDebugProbes() {
+            try {
+                DebugProbes.install()
+                DebugProbes.enableCreationStackTraces = true
+            } catch (error: Throwable) {
+                // kotlinx-coroutines-debug installs a JVM agent that needs
+                // java.lang.management.ManagementFactory, which Android does not provide.
+                Log.w("ANRWatchdog", "Coroutine debug probes unavailable: ${error.message}")
+            }
         }
     }
 
