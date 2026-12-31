@@ -8,12 +8,12 @@ buildscript {
     }
 
     dependencies {
-        classpath("com.android.tools.build:gradle:8.2.2")
-        classpath(kotlin("gradle-plugin", version = "1.9.0"))
-        classpath("com.google.gms:google-services:4.4.0")
+        classpath("com.android.tools.build:gradle:9.5.3")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.5.0")
+        classpath("com.google.gms:google-services:4.6.0")
 
         if (hasFirebaseCredentials) {
-            classpath("com.google.firebase:firebase-appdistribution-gradle:4.0.1")
+            classpath("com.google.firebase:firebase-appdistribution-gradle:5.3.1")
         }
     }
 }
