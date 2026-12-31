@@ -2,6 +2,7 @@ package com.example.anrwatchdog
 
 import android.app.Application
 import android.util.Log
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.debug.DebugProbes
 
 class ANRWatchdog private constructor(private val application: Application) {
@@ -13,6 +14,7 @@ class ANRWatchdog private constructor(private val application: Application) {
 
     companion object {
         private var instance: ANRWatchdog? = null
+        @OptIn(ExperimentalCoroutinesApi::class)
         fun initialize(application: Application): ANRWatchdog {
             if (instance == null) {
                 instance = ANRWatchdog(application)
