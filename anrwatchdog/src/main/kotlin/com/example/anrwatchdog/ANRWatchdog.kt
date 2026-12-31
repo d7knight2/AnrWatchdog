@@ -2,7 +2,6 @@ package com.example.anrwatchdog
 
 import android.app.Application
 import android.util.Log
-import kotlinx.coroutines.debug.DebugProbes
 
 class ANRWatchdog private constructor(private val application: Application) {
     private var timeout: Long = 5000L
@@ -16,8 +15,6 @@ class ANRWatchdog private constructor(private val application: Application) {
         fun initialize(application: Application): ANRWatchdog {
             if (instance == null) {
                 instance = ANRWatchdog(application)
-                DebugProbes.install()
-                DebugProbes.enableCreationStackTraces = true
             }
             return instance!!
         }
