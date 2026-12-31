@@ -385,8 +385,9 @@ object DebugInfoCollector {
      * Formats a timestamp to a readable date/time string
      * Thread-safe implementation using ThreadLocal for better performance
      */
-    private val dateFormatThreadLocal = ThreadLocal.withInitial {
-        SimpleDateFormat("HH:mm:ss.SSS", Locale.getDefault())
+    private val dateFormatThreadLocal = object : ThreadLocal<SimpleDateFormat>() {
+        override fun initialValue(): SimpleDateFormat =
+            SimpleDateFormat("HH:mm:ss.SSS", Locale.getDefault())
     }
     
     fun formatTimestamp(timestamp: Long): String {
