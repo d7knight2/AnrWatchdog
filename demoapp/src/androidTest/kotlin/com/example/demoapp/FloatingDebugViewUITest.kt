@@ -112,8 +112,8 @@ class FloatingDebugViewUITest {
         onView(withText(containsString("Debug Tool"))).perform(click())
         Thread.sleep(500)
         
-        // Click theme toggle button (moon emoji)
-        onView(withText("🌙")).perform(click())
+        // Dark mode starts with the sun icon; light mode shows the moon icon.
+        onView(withText("☀️")).perform(click())
         Thread.sleep(500)
         
         // Theme should toggle - verify by clicking again
