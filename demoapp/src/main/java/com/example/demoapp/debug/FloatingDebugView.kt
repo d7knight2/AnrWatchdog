@@ -91,9 +91,10 @@ class FloatingDebugView(private val context: Context) {
             FrameLayout.LayoutParams.WRAP_CONTENT,
             FrameLayout.LayoutParams.WRAP_CONTENT
         ).apply {
-            gravity = Gravity.TOP or Gravity.START
-            leftMargin = 20
-            topMargin = 100
+            // Keep the overlay off the tab content so the ANR simulation button stays tappable.
+            gravity = Gravity.BOTTOM or Gravity.END
+            rightMargin = 20
+            bottomMargin = 20
         }
         
         parent.addView(floatingView, params)
@@ -118,7 +119,12 @@ class FloatingDebugView(private val context: Context) {
         
         // Update CPU usage
         updateCpuUsage()
-        
+        refreshDisplayedInfo()
+    }
+
+    private fun refreshDisplayedInfo() {
+        if (!isExpanded || floatingView == null) return
+
         // Clear previous content
         contentLayout.removeAllViews()
         
@@ -274,7 +280,9 @@ class FloatingDebugView(private val context: Context) {
         toggleButton.text = if (isExpanded) "Debug Tool 🔧 ▼" else "Debug Tool 🔧 ▶"
         
         if (isExpanded) {
-            updateDebugInfo()
+            refreshDisplayedInfo()
+            updateCpuUsage()
+            refreshDisplayedInfo()
         }
     }
     
@@ -305,7 +313,7 @@ class FloatingDebugView(private val context: Context) {
     private fun clearAllLogs() {
         DebugInfoCollector.clearAllLogs()
         Toast.makeText(context, "All debug logs cleared", Toast.LENGTH_SHORT).show()
-        updateDebugInfo()
+        refreshDisplayedInfo()
     }
     
     private fun exportLogs() {

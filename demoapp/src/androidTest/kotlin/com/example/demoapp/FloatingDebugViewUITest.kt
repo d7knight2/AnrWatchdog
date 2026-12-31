@@ -13,6 +13,7 @@ import androidx.test.filters.LargeTest
 import androidx.test.platform.app.InstrumentationRegistry
 import com.example.demoapp.debug.DebugInfoCollector
 import org.hamcrest.Matcher
+import org.hamcrest.Matchers.containsString
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
@@ -94,9 +95,9 @@ class FloatingDebugViewUITest {
         onView(withText(containsString("Debug Tool"))).perform(click())
         Thread.sleep(500)
         
-        // Click clear button
+        // Click clear button and assert immediately so the periodic debug refresh
+        // cannot record a new CPU sample before the assertion.
         onView(withText("Clear")).perform(click())
-        Thread.sleep(500)
         
         // Verify data is cleared
         assertTrue(DebugInfoCollector.getRecentMainThreadBlocks().isEmpty(),
@@ -111,8 +112,8 @@ class FloatingDebugViewUITest {
         onView(withText(containsString("Debug Tool"))).perform(click())
         Thread.sleep(500)
         
-        // Click theme toggle button (moon emoji)
-        onView(withText("🌙")).perform(click())
+        // Dark mode starts with the sun icon; light mode shows the moon icon.
+        onView(withText("☀️")).perform(click())
         Thread.sleep(500)
         
         // Theme should toggle - verify by clicking again

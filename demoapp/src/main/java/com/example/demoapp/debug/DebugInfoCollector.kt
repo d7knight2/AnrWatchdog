@@ -351,6 +351,7 @@ object DebugInfoCollector {
                 writer.write("\n")
                 
                 // CPU usage history
+                writer.write("=== CPU Usage History (${cpuUsageHistory.size}) ===\n")
                 writer.write("=== Memory Usage History (${cpuUsageHistory.size}) ===\n")
                 cpuUsageHistory.forEach { snapshot ->
                     writer.write("${formatTimestamp(snapshot.timestamp)}: ${String.format("%.1f", snapshot.cpuUsagePercent)}% memory (${snapshot.totalThreads} threads)\n")

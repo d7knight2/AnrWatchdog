@@ -29,7 +29,7 @@ class AnrSimulationTest {
     fun setup() {
         scenario = ActivityScenario.launch(MainActivity::class.java)
         // Clear any previous main thread blocks
-        DebugInfoCollector.getRecentMainThreadBlocks().clear()
+        DebugInfoCollector.clearMainThreadBlocks()
     }
 
     @After

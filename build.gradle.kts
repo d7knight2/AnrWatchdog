@@ -1,19 +1,7 @@
-buildscript {
-    val firebaseCredentialsPath = System.getenv("FIREBASE_SERVICE_CREDENTIALS")
-    val hasFirebaseCredentials = !firebaseCredentialsPath.isNullOrBlank() && file(firebaseCredentialsPath).exists()
-
-    repositories {
-        google()
-        mavenCentral()
-    }
-
-    dependencies {
-        classpath("com.android.tools.build:gradle:8.2.2")
-        classpath(kotlin("gradle-plugin", version = "1.9.0"))
-        classpath("com.google.gms:google-services:4.4.0")
-
-        if (hasFirebaseCredentials) {
-            classpath("com.google.firebase:firebase-appdistribution-gradle:4.0.1")
-        }
-    }
+plugins {
+    alias(libs.plugins.android.application) apply false
+    alias(libs.plugins.android.library) apply false
+    alias(libs.plugins.kotlin.android) apply false
+    alias(libs.plugins.google.services) apply false
+    alias(libs.plugins.firebase.appdistribution) apply false
 }

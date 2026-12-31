@@ -20,8 +20,8 @@ class LeakWatcherApp : Application() {
                 }
                 .start()
             Log.d("LeakWatcherApp", "Demo app started - ANRWatchdog initialized successfully")
-        } catch (e: Exception) {
-            Log.w("LeakWatcherApp", "ANRWatchdog initialization failed: ${e.message}")
+        } catch (error: Throwable) {
+            Log.w("LeakWatcherApp", "ANRWatchdog initialization failed: ${error.message}")
         }
     }
 }

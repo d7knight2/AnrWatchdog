@@ -1,12 +1,12 @@
 import org.gradle.kotlin.dsl.withGroovyBuilder
 
 plugins {
-    id("com.android.application")
-    kotlin("android")
-    id("com.google.gms.google-services")
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.google.services)
 }
 
-val firebaseCredentialsPath = System.getenv("FIREBASE_SERVICE_CREDENTIALS")
+val firebaseCredentialsPath = providers.environmentVariable("FIREBASE_SERVICE_CREDENTIALS").orNull
 val hasFirebaseCredentials = !firebaseCredentialsPath.isNullOrBlank() && file(firebaseCredentialsPath).exists()
 
 if (hasFirebaseCredentials) {
@@ -25,6 +25,37 @@ android {
         versionName = "1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    packaging {
+        resources {
+            excludes += setOf(
+                "META-INF/AL2.0",
+                "META-INF/LGPL2.1",
+                "META-INF/INDEX.LIST",
+                "META-INF/DEPENDENCIES",
+                "META-INF/LICENSE*",
+                "META-INF/NOTICE*",
+                "META-INF/licenses/**",
+                "win32-*/**",
+                "linux-*/**",
+                "darwin-*/**",
+                "**/*.dll",
+                "**/*.dylib",
+            )
+            pickFirsts += setOf("META-INF/*.kotlin_module")
+        }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
 }
 
 if (hasFirebaseCredentials) {
@@ -37,21 +68,19 @@ if (hasFirebaseCredentials) {
 
 dependencies {
     implementation(project(":anrwatchdog"))
-    implementation("androidx.appcompat:appcompat:1.6.1")
-    implementation("androidx.fragment:fragment-ktx:1.6.2")
-    debugImplementation("com.squareup.leakcanary:leakcanary-android:2.14")
+    implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.fragment.ktx)
+    debugImplementation(libs.leakcanary.android)
 
-    implementation(platform("com.google.firebase:firebase-bom:32.7.0"))
-    implementation("com.google.firebase:firebase-analytics")
-    
-    // Unit test dependencies
-    testImplementation("junit:junit:4.13.2")
-    testImplementation("org.jetbrains.kotlin:kotlin-test:1.9.0")
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.analytics)
 
-    // Instrumentation test dependencies
-    androidTestImplementation("androidx.test.ext:junit:1.1.5")
-    androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
-    androidTestImplementation("androidx.test:runner:1.5.2")
-    androidTestImplementation("androidx.test:rules:1.5.0")
-    androidTestImplementation("org.jetbrains.kotlin:kotlin-test:1.9.0")
+    testImplementation(libs.junit)
+    testImplementation(libs.kotlin.test)
+
+    androidTestImplementation(libs.androidx.test.ext.junit)
+    androidTestImplementation(libs.androidx.test.espresso.core)
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.androidx.test.rules)
+    androidTestImplementation(libs.kotlin.test)
 }

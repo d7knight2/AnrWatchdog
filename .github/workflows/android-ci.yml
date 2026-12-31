@@ -86,6 +86,7 @@ jobs:
     
     - name: FlyCI Wingman
       if: always()
+      continue-on-error: true
       uses: fly-ci/wingman-action@v1
 
   instrumented-test:
