@@ -95,9 +95,9 @@ class FloatingDebugViewUITest {
         onView(withText(containsString("Debug Tool"))).perform(click())
         Thread.sleep(500)
         
-        // Click clear button
+        // Click clear button and assert immediately so the periodic debug refresh
+        // cannot record a new CPU sample before the assertion.
         onView(withText("Clear")).perform(click())
-        Thread.sleep(500)
         
         // Verify data is cleared
         assertTrue(DebugInfoCollector.getRecentMainThreadBlocks().isEmpty(),

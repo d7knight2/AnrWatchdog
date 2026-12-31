@@ -8,10 +8,6 @@ on:
 
 permissions:
   contents: read
-  id-token: write
-  actions: read
-  checks: read
-  pull-requests: write
 
 jobs:
   test:
