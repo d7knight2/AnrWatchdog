@@ -95,15 +95,20 @@ class FloatingDebugViewUITest {
         onView(withText(containsString("Debug Tool"))).perform(click())
         Thread.sleep(500)
         
-        // Click clear button and assert immediately so the periodic debug refresh
-        // cannot record a new CPU sample before the assertion.
-        onView(withText("Clear")).perform(click())
-        
-        // Verify data is cleared
-        assertTrue(DebugInfoCollector.getRecentMainThreadBlocks().isEmpty(),
-            "Blocks should be cleared")
-        assertTrue(DebugInfoCollector.getCpuUsageHistory().isEmpty(),
-            "CPU history should be cleared")
+        // Keep the click and assertions in one main-thread turn so a periodic
+        // refresh cannot add a new sample after the clear handler returns.
+        onView(withText("Clear")).perform(object : ViewAction {
+            override fun getConstraints(): Matcher<View> = isDisplayed()
+            override fun getDescription() = "Clear and verify both histories immediately"
+
+            override fun perform(uiController: UiController, view: View) {
+                assertTrue(view.performClick(), "Clear should handle the click")
+                assertTrue(DebugInfoCollector.getRecentMainThreadBlocks().isEmpty(),
+                    "Blocks should be cleared")
+                assertTrue(DebugInfoCollector.getCpuUsageHistory().isEmpty(),
+                    "CPU history should be cleared")
+            }
+        })
     }
 
     @Test

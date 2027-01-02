@@ -26,11 +26,11 @@ jobs:
     
     - name: Checkout code
       uses: actions/checkout@v4
-    - name: Set up JDK 17
+    - name: Set up JDK 21
       uses: actions/setup-java@v4
       with:
         distribution: 'temurin'
-        java-version: '17'
+        java-version: '21'
         cache: 'gradle'
 
     - name: Grant execute permission for gradlew
@@ -64,11 +64,11 @@ jobs:
     
     - name: Checkout code
       uses: actions/checkout@v4
-    - name: Set up JDK 17
+    - name: Set up JDK 21
       uses: actions/setup-java@v4
       with:
         distribution: 'temurin'
-        java-version: '17'
+        java-version: '21'
         cache: 'gradle'
 
     - name: Grant execute permission for gradlew
@@ -105,11 +105,11 @@ jobs:
     
     - name: Checkout code
       uses: actions/checkout@v4
-    - name: Set up JDK 17
+    - name: Set up JDK 21
       uses: actions/setup-java@v4
       with:
         distribution: 'temurin'
-        java-version: '17'
+        java-version: '21'
         cache: 'gradle'
 
     - name: Grant execute permission for gradlew
@@ -138,3 +138,12 @@ jobs:
         path: |
           **/build/reports/androidTests/**
           **/build/outputs/androidTest-results/**
+
+  android-ci:
+    name: Android CI
+    needs: [test, build, instrumented-test]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require all Android jobs to pass
+        run: test "${{ needs.test.result }}:${{ needs.build.result }}:${{ needs.instrumented-test.result }}" = "success:success:success"

@@ -221,7 +221,7 @@ git push origin --delete test/failing-test  # if created
 **Problem**: Tests succeed on developer machine but fail in GitHub Actions.
 
 **Common Causes**:
-- Java/JDK version differences (CI uses JDK 17 as configured in workflow files)
+- Java/JDK version differences (CI uses JDK 21 as configured in workflow files)
 - Android SDK version differences
 - Timezone or locale differences
 - Missing dependencies or environment variables
@@ -229,7 +229,7 @@ git push origin --delete test/failing-test  # if created
 
 **Solutions**:
 - Check workflow logs for specific error messages
-- Match local environment to CI (JDK 17, same Gradle version)
+- Match local environment to CI (JDK 21, same Gradle version)
 - Use IdlingResource for UI test timing
 - Add retry logic for flaky tests
 
