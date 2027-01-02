@@ -217,7 +217,7 @@ class MyInstrumentedTest {
 ### Tests Not Running
 - Ensure Gradle sync completed successfully
 - Check that test dependencies are downloaded
-- Verify JDK version (requires JDK 17 for CI)
+- Verify JDK version (requires JDK 21 for CI)
 
 ### Instrumented Tests Failing
 - Ensure emulator or device is connected: `adb devices`
